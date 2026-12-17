@@ -1,4 +1,4 @@
-import type { Word } from './word-meanings';
+import type { Word } from './daily-words';
 
 export const words: Word[] = [
   {

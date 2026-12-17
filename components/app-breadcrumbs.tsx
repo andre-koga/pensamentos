@@ -14,7 +14,7 @@ export function AppBreadcrumbs({ titles }: { titles: Record<string, string> }) {
   const segments = pathname.split('/').filter(Boolean).map(segment => {
     try { return decodeURIComponent(segment); } catch { return segment; }
   });
-  const title = titles[poemHref(segments)] ?? formatPoemLabel(segments.at(-1) ?? '');
+  const title = pathname === '/words' ? 'Word archive' : titles[poemHref(segments)] ?? formatPoemLabel(segments.at(-1) ?? '');
 
   return (
     <Breadcrumb className="min-w-0">
