@@ -375,6 +375,8 @@ export default function WeatherTime({
     <div className="flex flex-col items-center gap-2 p-4">
       {/* Refresh Button */}
       <Button
+        aria-label="Show weather in another city"
+        disabled={loading}
         onClick={handleRefresh}
         size="sm"
         variant="ghost"
