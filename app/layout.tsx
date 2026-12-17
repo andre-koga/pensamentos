@@ -65,6 +65,12 @@ export default async function RootLayout({
               <div className="flex flex-1 flex-col gap-4 p-4 pt-8">
                 {children}
               </div>
+              <footer className="koga-footer">
+                <a className="koga-home" href="https://andrekoga.com/" target="_blank" rel="noopener noreferrer">
+                  <img src="/koga-avatar.png" alt="" width="32" height="32" />
+                  Visit KogaChat <span aria-hidden="true">↗</span>
+                </a>
+              </footer>
             </SidebarInset>
           </SidebarProvider>
         </ThemeProvider>
