@@ -12,7 +12,8 @@ import {
 import { AppSidebar } from '@/components/app-sidebar';
 import { AppBreadcrumbs } from '@/components/app-breadcrumbs';
 import { Separator } from '@/components/ui/separator';
-import { getContentTree, getRecentlyCreated } from '@/lib/content-utils';
+import { getContentTree, getAllContentItems } from '@/lib/content-utils';
+import { poemHref } from '@/lib/poem-labels';
 import { getSortPreferenceFromCookies } from '@/lib/cookie-utils';
 
 export const metadata: Metadata = {
@@ -27,7 +28,9 @@ export default async function RootLayout({
 }>) {
   const sortPreference = await getSortPreferenceFromCookies();
   const contentTree = getContentTree(sortPreference);
-  const recentlyCreated = getRecentlyCreated(sortPreference);
+  const poems = getAllContentItems();
+  const recentlyCreated = [...poems].sort((a, b) => b.created.getTime() - a.created.getTime()).slice(0, 3);
+  const titles = Object.fromEntries(poems.map(poem => [poemHref(poem.path), poem.title]));
 
   return (
     <html
@@ -47,15 +50,16 @@ export default async function RootLayout({
             <AppSidebar
               contentTree={contentTree}
               recentlyCreated={recentlyCreated}
+              titles={titles}
             />
             <SidebarInset>
-              <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-                <SidebarTrigger className="-ml-1" />
+              <header className="flex h-16 shrink-0 items-center gap-2 overflow-hidden border-b px-4">
+                <SidebarTrigger aria-label="Browse poems" className="-ml-1 size-10 md:size-8" />
                 <Separator
                   orientation="vertical"
                   className="mr-2 data-[orientation=vertical]:h-4"
                 />
-                <AppBreadcrumbs />
+                <AppBreadcrumbs titles={titles} />
               </header>
               <div className="flex flex-1 flex-col gap-4 p-4 pt-8">
                 {children}

@@ -1,6 +1,7 @@
 import { readdirSync, statSync, readFileSync, Stats } from 'fs';
 import { join } from 'path';
 import matter from 'gray-matter';
+import { poemTitle } from '@/lib/poem-labels';
 import { SortOption } from '@/components/sort-toggle';
 
 export interface ContentItem {
@@ -165,7 +166,7 @@ export function getAllContentItems(sortOption?: SortOption): ContentItem[] {
               : stat.mtime;
 
             items.push({
-              title: data.title || fileName,
+              title: poemTitle(data.title, fileName),
               path: urlPath,
               created,
               modified,
@@ -294,4 +295,12 @@ export function getRandomPoemPath(): string | null {
   if (poemPaths.length === 0) return null;
   const randomIndex = Math.floor(Math.random() * poemPaths.length);
   return poemPaths[randomIndex];
+}
+
+export function flattenContentTree(tree: ContentTreeItem[], parent: string[] = []): string[][] {
+  return tree.flatMap(item => {
+    if (typeof item === 'string') return [[...parent, item]];
+    const [folder, ...children] = item;
+    return flattenContentTree(children, [...parent, folder]);
+  });
 }

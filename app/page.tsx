@@ -1,4 +1,5 @@
-import WeatherTime from '@/components/weather-time';
+import { ArrowUpRight } from 'lucide-react';
+import { formatPoemLabel, poemHref } from '@/lib/poem-labels';
 import { getAllContentItems } from '@/lib/content-utils';
 import PoemFinder from './poem-finder';
 
@@ -14,8 +15,8 @@ export default async function Home() {
   const initialIndex = Math.floor(Math.random() * words.length);
   const poems = getAllContentItems().map(({ title, path }) => ({
     title,
-    folder: path.slice(0, -1).join(' / '),
-    href: '/' + path.map(encodeURIComponent).join('/'),
+    folder: path.slice(0, -1).map(formatPoemLabel).join(' / '),
+    href: poemHref(path),
   }));
 
   return (
@@ -25,7 +26,12 @@ export default async function Home() {
       </h1>
       <WordMeanings words={words} initialIndex={initialIndex} />
       <PoemFinder poems={poems} />
-      <div className="mt-10 border-t pt-4 text-sm"><WeatherTime /></div>
+      <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-sm">
+        <p className="text-muted-foreground">More from Andre Koga</p>
+        <a href="https://andrekoga.com" className="inline-flex min-h-10 items-center gap-1.5 rounded-sm underline-offset-4 hover:underline focus-visible:outline-2">
+          andrekoga.com <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </footer>
     </main>
   );
 }
