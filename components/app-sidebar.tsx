@@ -91,10 +91,11 @@ export function AppSidebar({
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/" onNavigate={closeMobile}>
-                <div className="flex aspect-square size-8 items-center justify-center overflow-hidden rounded-lg">
+                <div className="flex aspect-square size-8 items-center justify-center">
                   <Image
-                    src="/logo.png"
-                    alt="The Thought Compiler"
+                    src="/koga-icon.png"
+                    unoptimized
+                    alt=""
                     width={32}
                     height={32}
                   />

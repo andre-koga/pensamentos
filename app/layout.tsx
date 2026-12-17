@@ -17,7 +17,7 @@ import { poemHref } from '@/lib/poem-labels';
 import { getSortPreferenceFromCookies } from '@/lib/cookie-utils';
 
 export const metadata: Metadata = {
-  title: 'Pensamentos',
+  title: "Pensamentos | Andre Koga",
   description: 'A MD-based poetry archive',
 };
 
@@ -55,6 +55,7 @@ export default async function RootLayout({
             <SidebarInset>
               <header className="flex h-16 shrink-0 items-center gap-2 overflow-hidden border-b px-4">
                 <SidebarTrigger aria-label="Browse poems" className="-ml-1 size-10 md:size-8" />
+                <img src="/koga-icon.png" alt="" width={28} height={28} className="md:hidden" />
                 <Separator
                   orientation="vertical"
                   className="mr-2 data-[orientation=vertical]:h-4"
