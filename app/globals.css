@@ -237,3 +237,23 @@
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+.poem-cover {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: min(38rem, 110vh);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.22;
+  mask-image: linear-gradient(to bottom, black 6%, transparent 100%);
+}
+
+.poem-cover img {
+  filter: blur(64px) saturate(1.25);
+  transform: scale(1.35);
+}
+
+.dark .poem-cover {
+  opacity: 0.24;
+}

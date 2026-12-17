@@ -30,12 +30,11 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import Image from 'next/image';
-import { ContentItem, ContentTreeItem } from '@/lib/content-utils';
+import type { ContentTreeItem } from '@/lib/content-utils';
 import { Button } from '@/components/ui/button';
 import { ModeToggle } from './mode-toggle';
 import { SortToggle } from './sort-toggle';
 import { formatPoemLabel, poemHref } from '@/lib/poem-labels';
-import { formatTimeAgo } from '@/lib/utils';
 
 // Track current path for building URLs in nested structures
 interface TreeProps {
@@ -48,13 +47,11 @@ interface TreeProps {
 
 interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
   contentTree: ContentTreeItem[];
-  recentlyCreated: ContentItem[];
   titles: Record<string, string>;
 }
 
 export function AppSidebar({
   contentTree,
-  recentlyCreated,
   titles,
   ...props
 }: AppSidebarProps) {
@@ -131,29 +128,6 @@ export function AppSidebar({
             {shuffleError && <p role="status" className="text-muted-foreground px-2 text-xs">Couldn’t open a poem. Try again.</p>}
           </SidebarGroupContent>
         </SidebarGroup>
-        <SidebarGroup className="pt-0">
-          <SidebarGroupLabel>Recently Created</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {recentlyCreated.map((item) => (
-                <SidebarMenuItem key={poemHref(item.path)}>
-                  <SidebarMenuButton asChild className="min-h-11" isActive={activePath === poemHref(item.path)}>
-                    <Link href={poemHref(item.path)} onNavigate={closeMobile}>
-                      <div className="grid flex-1 text-left text-sm leading-tight">
-                        <span className="truncate">
-                          {item.title}
-                        </span>
-                        <span className="truncate text-xs opacity-60">
-                          {formatTimeAgo(item.created)}
-                        </span>
-                      </div>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
         <SidebarGroup>
           <SidebarGroupLabel>All Poems</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -187,17 +161,26 @@ function Tree({ item, basePath = [], titles, activePath, closeMobile }: TreeProp
 
   const [name, ...items] = item;
   const currentPath = [...basePath, name];
-  const inCurrentCollection = activePath.startsWith(poemHref(currentPath) + '/');
+  const href = poemHref(currentPath);
+  const isActive = activePath === href;
+  const inCurrentCollection = isActive || activePath.startsWith(href + '/');
+  const label = formatPoemLabel(name);
   return (
     <SidebarMenuItem>
-      <Collapsible key={String(inCurrentCollection)} defaultOpen={inCurrentCollection} className="group/collapsible [&[data-state=open]>button>svg:first-child]:rotate-90">
-        <CollapsibleTrigger asChild>
-          <SidebarMenuButton className="min-h-11 md:min-h-8">
-            <ChevronRight className="transition-transform" aria-hidden="true" />
-            <Folder aria-hidden="true" />
-            <span className="truncate">{formatPoemLabel(name)}</span>
+      <Collapsible key={String(inCurrentCollection)} defaultOpen={inCurrentCollection}>
+        <div className="flex items-center gap-1">
+          <SidebarMenuButton asChild isActive={isActive} className="min-h-11 min-w-0 flex-1 md:min-h-8">
+            <Link href={href} onNavigate={closeMobile} aria-current={isActive ? 'page' : undefined}>
+              <Folder aria-hidden="true" />
+              <span className="truncate">{label}</span>
+            </Link>
           </SidebarMenuButton>
-        </CollapsibleTrigger>
+          <CollapsibleTrigger asChild>
+            <SidebarMenuButton className="group size-11 shrink-0 justify-center p-0 md:size-8" aria-label={`Toggle poems in ${label}`}>
+              <ChevronRight className="transition-transform group-data-[state=open]:rotate-90" aria-hidden="true" />
+            </SidebarMenuButton>
+          </CollapsibleTrigger>
+        </div>
         <CollapsibleContent>
           <SidebarMenuSub className="mr-0 pr-0">
             {items.map(child => (

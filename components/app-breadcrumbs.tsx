@@ -25,7 +25,11 @@ export function AppBreadcrumbs({ titles }: { titles: Record<string, string> }) {
         {segments.slice(0, -1).map((folder, index) => (
           <Fragment key={index}>
             <BreadcrumbSeparator className="hidden md:block" />
-            <BreadcrumbItem className="hidden whitespace-nowrap md:inline-flex">{formatPoemLabel(folder)}</BreadcrumbItem>
+            <BreadcrumbItem className="hidden whitespace-nowrap md:inline-flex">
+              <BreadcrumbLink asChild>
+                <Link href={poemHref(segments.slice(0, index + 1))}>{formatPoemLabel(folder)}</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
           </Fragment>
         ))}
         {segments.length > 0 && (

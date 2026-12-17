@@ -1,8 +1,11 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, File, Folder } from 'lucide-react';
 import { flattenContentTree, getContentTree } from '@/lib/content-utils';
 import { getSortPreferenceFromCookies } from '@/lib/cookie-utils';
-import { poemHref, poemTitle } from '@/lib/poem-labels';
+import type { ContentTreeItem } from '@/lib/content-utils';
+import { findFolder, getFolderDetails, getPoemCover } from '@/lib/folder-details';
+import { formatPoemLabel, poemHref, poemTitle } from '@/lib/poem-labels';
 import { notFound } from 'next/navigation';
 import { readdirSync, readFileSync, statSync } from 'fs';
 import { join } from 'path';
@@ -114,6 +117,14 @@ export async function generateMetadata({ params }: PoemPageProps) {
   const content = getContentByPath(slug);
 
   if (!content) {
+    if (findFolder(getContentTree(), slug)) {
+      const title = formatPoemLabel(slug.at(-1) ?? '');
+      return {
+        title: `${title} | Pensamentos`,
+        description: getFolderDetails(slug)?.description || `Poems in ${title}`,
+      };
+    }
+
     return {
       title: 'Poem Not Found',
       description: 'The requested poem could not be found.',
@@ -142,9 +153,16 @@ export default async function PoemPage({ params }: PoemPageProps) {
   const byHref = new Map(allPoems.map(poem => [poemHref(poem.path), poem]));
   const href = poemHref(slug);
   const content = byHref.get(href);
-  if (!content) notFound();
+  const tree = getContentTree(await getSortPreferenceFromCookies());
 
-  const ordered = flattenContentTree(getContentTree(await getSortPreferenceFromCookies()))
+  if (!content) {
+    const folder = findFolder(tree, slug);
+    if (!folder) notFound();
+    return <FolderPage path={slug} items={folder} poems={byHref} />;
+  }
+
+  const cover = getPoemCover(content.path);
+  const ordered = flattenContentTree(tree)
     .map(poemHref)
     .filter(path => byHref.has(path));
   const position = ordered.indexOf(href);
@@ -152,17 +170,74 @@ export default async function PoemPage({ params }: PoemPageProps) {
   const next = position >= 0 ? byHref.get(ordered[position + 1]) : undefined;
 
   return (
-    <div className="mx-auto mb-14 w-full min-w-0 max-w-[55ch]">
-      <PoemNavigation previous={previous} next={next} compact />
-      <article className="prose prose-neutral dark:prose-invert mt-6 max-w-none wrap-break-word">
-        <p className="text-muted-foreground text-sm">{formatDate(content.created)}</p>
-        <MDXRemote
-          source={content.content}
-          options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
-        />
-      </article>
-      <PoemNavigation previous={previous} next={next} />
-    </div>
+    <main className={cover ? 'relative isolate -mx-4 -mt-8 px-4 pt-8' : undefined}>
+      {cover && (
+        <div aria-hidden="true" className="poem-cover">
+          <Image src={cover} alt="" fill sizes="320px" className="object-cover" />
+        </div>
+      )}
+      <div className="mx-auto mb-14 w-full min-w-0 max-w-[55ch]">
+        <PoemNavigation previous={previous} next={next} compact />
+        <article className="prose prose-neutral dark:prose-invert mt-6 max-w-none wrap-break-word">
+          <p className="text-muted-foreground text-sm">{formatDate(content.created)}</p>
+          <MDXRemote
+            source={content.content}
+            options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+          />
+        </article>
+        <PoemNavigation previous={previous} next={next} />
+      </div>
+    </main>
+  );
+}
+
+function FolderPage({ path, items, poems }: {
+  path: string[];
+  items: ContentTreeItem[];
+  poems: Map<string, ContentFile>;
+}) {
+  const title = formatPoemLabel(path.at(-1) ?? '');
+  const details = getFolderDetails(path);
+
+  return (
+    <main className="mx-auto mb-14 w-full max-w-2xl">
+      <header className="mb-8">
+        {details?.cover && (
+          <div className="relative mb-6 aspect-[2/1] overflow-hidden rounded-xl">
+            <Image
+              src={details.cover}
+              alt={details.coverAlt}
+              fill
+              sizes="(max-width: 767px) 100vw, 672px"
+              className="object-cover"
+            />
+          </div>
+        )}
+        <h1 className="font-serif text-4xl leading-tight sm:text-5xl">{title}</h1>
+        {details?.description && (
+          <p className="mt-3 max-w-prose text-lg leading-relaxed text-foreground/80">
+            {details.description}
+          </p>
+        )}
+      </header>
+      <ul className="divide-y border-y">
+        {items.map(item => {
+          const isPoem = typeof item === 'string';
+          const name = isPoem ? item : item[0];
+          const href = poemHref([...path, name]);
+          const Icon = isPoem ? File : Folder;
+          const label = isPoem ? poemTitle(poems.get(href)?.frontmatter.title, name) : formatPoemLabel(name);
+          return (
+            <li key={href}>
+              <Link href={href} className="hover:bg-muted/40 focus-visible:ring-ring flex min-h-12 items-center gap-3 px-3 py-2 text-lg focus-visible:ring-2 focus-visible:ring-inset">
+                <Icon aria-hidden="true" size={16} className="shrink-0" />
+                <span className="font-serif wrap-break-word">{label}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </main>
   );
 }
 

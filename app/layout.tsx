@@ -29,7 +29,6 @@ export default async function RootLayout({
   const sortPreference = await getSortPreferenceFromCookies();
   const contentTree = getContentTree(sortPreference);
   const poems = getAllContentItems();
-  const recentlyCreated = [...poems].sort((a, b) => b.created.getTime() - a.created.getTime()).slice(0, 3);
   const titles = Object.fromEntries(poems.map(poem => [poemHref(poem.path), poem.title]));
 
   return (
@@ -49,7 +48,6 @@ export default async function RootLayout({
           <SidebarProvider>
             <AppSidebar
               contentTree={contentTree}
-              recentlyCreated={recentlyCreated}
               titles={titles}
             />
             <SidebarInset>
