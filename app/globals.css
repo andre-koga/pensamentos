@@ -215,15 +215,11 @@
 .koga-home {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-height: 44px;
-  padding: 6px 14px 6px 8px;
-  border: 2px solid #26243f;
-  border-radius: 8px;
-  background: #a1eddf;
-  box-shadow: 0 3px 0 #26243f;
-  color: #26243f;
-  font: 600 14px/1.3 system-ui, sans-serif;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 14px;
   letter-spacing: normal;
   text-transform: none;
   text-decoration: none;
@@ -231,14 +227,13 @@
 .koga-home img {
   image-rendering: pixelated;
 }
-.koga-home:hover {
-  background: #c1fff1;
+.koga-home:hover,
+.koga-home:focus-visible {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .koga-home:focus-visible {
-  outline: 3px solid #df8029;
-  outline-offset: 4px;
-}
-.koga-home:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #26243f;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }

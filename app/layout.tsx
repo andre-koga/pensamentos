@@ -67,8 +67,8 @@ export default async function RootLayout({
               </div>
               <footer className="koga-footer">
                 <a className="koga-home" href="https://andrekoga.com/" target="_blank" rel="noopener noreferrer">
-                  <img src="/koga-avatar.png" alt="" width="32" height="32" />
-                  Visit KogaChat <span aria-hidden="true">↗</span>
+                  <img src="/koga-avatar.png" alt="" width="24" height="24" />
+                  Andre Koga’s homepage <span aria-hidden="true">↗</span>
                 </a>
               </footer>
             </SidebarInset>
