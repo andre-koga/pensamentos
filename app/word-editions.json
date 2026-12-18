@@ -18,5 +18,66 @@
       "label": "Swedish Academy Dictionary",
       "href": "https://svenska.se/so?exactMatch=true&q=smultronst%C3%A4lle"
     }
+  },
+  "2026-12-19": {
+    "name": "取り越し苦労",
+    "lang": "ja",
+    "label": "Japanese",
+    "meaning": "By the time your manager replies, you’ve already imagined three reasons for the message and rehearsed an apology. They only wanted to move the meeting. This expression names the worry you spend in advance on trouble that may never happen.",
+    "reading": "とりこしぐろう",
+    "source": {
+      "label": "Shogakukan Progressive Japanese–English Dictionary",
+      "href": "https://kotobank.jp/jeword/%E5%8F%96%E3%82%8A%E8%B6%8A%E3%81%97%E8%8B%A6%E5%8A%B4"
+    }
+  },
+  "2026-12-20": {
+    "name": "imece",
+    "lang": "tr",
+    "label": "Turkish",
+    "meaning": "Today the neighbors come to help mend your fence. Next week, you bring your tools to theirs. İmece is this way of sharing work, pooling everyone’s labor for a village task or taking turns doing jobs for one another.",
+    "source": {
+      "label": "Mynet, citing the Turkish Language Association",
+      "href": "https://www.mynet.com/imece-ne-demek-imece-kelimesinin-tdk-sozluk-anlami-nedir-170100121268"
+    }
+  },
+  "2026-12-21": {
+    "name": "जुगाड़",
+    "lang": "hi",
+    "label": "Hindi",
+    "meaning": "The zipper pull snaps as you pack. You thread a paper clip through the slider, pinch it shut, and the bag closes. That little repair is जुगाड़ (jugāṛ), a makeshift solution that gets the job done with what’s at hand.",
+    "source": {
+      "label": "Rekhta Dictionary",
+      "href": "https://www.rekhtadictionary.com/meaning-of-jugaad"
+    }
+  },
+  "2026-12-22": {
+    "name": "pōwhiri",
+    "lang": "mi",
+    "label": "Māori",
+    "meaning": "Visitors gather at the entrance to a marae, a Māori communal meeting place. A call from the hosts brings them forward. A pōwhiri is the formal welcome as it unfolds, with speeches and songs among the ways hosts and visitors greet one another.",
+    "source": {
+      "label": "Te Aka Māori Dictionary",
+      "href": "https://maoridictionary.co.nz/word/5989"
+    }
+  },
+  "2026-12-23": {
+    "name": "mudik",
+    "lang": "id",
+    "label": "Indonesian",
+    "meaning": "Before Eid, someone who works in the city boards a bus with a bag of gifts wedged between their feet. They’re on their way back to the town they grew up in. Mudik names that journey home, especially familiar around the holiday.",
+    "source": {
+      "label": "Kamus Besar Bahasa Indonesia",
+      "href": "https://kbbi.kemendikdasmen.go.id/entri/Mudik"
+    }
+  },
+  "2026-12-24": {
+    "name": "löyly",
+    "lang": "fi",
+    "label": "Finnish",
+    "meaning": "A ladle tips. Water hisses on the sauna stones, and a moment later the heat reaches your shoulders on the upper bench. Löyly is the steam and the surge of warmth that rise together from that splash.",
+    "source": {
+      "label": "UNESCO Intangible Cultural Heritage",
+      "href": "https://ich.unesco.org/en/RL/sauna-culture-in-finland-01596"
+    }
   }
 }
