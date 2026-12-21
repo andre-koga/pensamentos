@@ -39,8 +39,24 @@ export function getContentTree(sortOption?: SortOption): ContentTreeItem[] {
         }
       }
 
-      // Sort directories alphabetically
-      directories.sort();
+      // Keep the top-level collections in their chronological reading order.
+      // New collections follow the established ones; nested folders remain alphabetical.
+      const collectionOrder = [
+        'cronicas-perdidas',
+        'obsidian',
+        'unreality',
+        'carefully',
+        'awkward',
+        'recollections',
+      ];
+      const rank = (name: string) => {
+        const index = collectionOrder.indexOf(name);
+        return index === -1 ? collectionOrder.length : index;
+      };
+      directories.sort((a, b) =>
+        (relativePath.length === 0 ? rank(a) - rank(b) : 0) ||
+        a.localeCompare(b)
+      );
 
       // Sort files based on sort option
       if (
