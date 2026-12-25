@@ -79,5 +79,76 @@
       "label": "UNESCO Intangible Cultural Heritage",
       "href": "https://ich.unesco.org/en/RL/sauna-culture-in-finland-01596"
     }
+  },
+  "2026-12-25": {
+    "name": "saideira",
+    "lang": "pt-BR",
+    "label": "Portuguese",
+    "meaning": "Coats are on the backs of chairs and someone has already called a ride. Then one friend asks for a saideira, the last drink or round before everyone leaves. For another few minutes, the conversation gets to stay where it is.",
+    "source": {
+      "label": "Michaelis Dicionário Brasileiro da Língua Portuguesa",
+      "href": "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/saideira"
+    }
+  },
+  "2026-12-26": {
+    "name": "طَرَب",
+    "lang": "ar",
+    "label": "Arabic",
+    "meaning": "A singer stretches a phrase until the room goes quiet. When the voice finally comes to rest, someone exhales and someone else calls out for more. That stirring of feeling, which can carry joy or sorrow, is one sense of طَرَب (ṭarab).",
+    "source": {
+      "label": "Academy of the Arabic Language in Cairo, al-Muʿjam al-Wasīṭ",
+      "href": "https://www.arabicacademy.gov.eg/ar/%D9%85%D8%AD%D8%B1%D9%83-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB/%D9%85%D8%B9%D8%AC%D9%85/dic-19/%D8%B7%D8%B1%D8%A8"
+    }
+  },
+  "2026-12-27": {
+    "name": "éclaircie",
+    "lang": "fr",
+    "label": "French",
+    "meaning": "For ten minutes the rain stops, and the café owner wipes down two chairs on the pavement. That pause between showers is an éclaircie. The word also names a patch of clear sky among clouds, or a brief improvement when things have been going badly.",
+    "source": {
+      "label": "Dictionnaire de l’Académie française",
+      "href": "https://www.dictionnaire-academie.fr/article/A9E0237?history=0"
+    }
+  },
+  "2026-12-28": {
+    "name": "pole sana",
+    "lang": "sw",
+    "label": "Swahili",
+    "meaning": "A friend tells you she’s been sick all week. You say pole sana as you set down a cup of tea. In this moment, the words offer sympathy. They’re a way to acknowledge what someone has been going through.",
+    "source": {
+      "label": "University of Kansas, Kiswahili Lesson 30",
+      "href": "https://kiswahili.ku.edu/sites/kiswahili/files/documents/lessons/lesson_30.pdf#page=4"
+    }
+  },
+  "2026-12-29": {
+    "name": "눈치",
+    "lang": "ko",
+    "label": "Korean",
+    "meaning": "At dinner, a friend answers a question with a tight smile and starts folding the corner of her napkin. You pick up that she’d rather talk about something else. 눈치 (nunchi) can mean both the knack for reading those cues and the look or gesture that gives someone away.",
+    "source": {
+      "label": "National Institute of Korean Language, Korean–English Learners’ Dictionary",
+      "href": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=41644"
+    }
+  },
+  "2026-12-30": {
+    "name": "Torschlusspanik",
+    "lang": "de",
+    "label": "German",
+    "meaning": "You’ve kept an application open in a tab for months. When the final reminder arrives, the thought of letting a chance you care about slip away sends you scrambling for your old résumé. Torschlusspanik is that fear of missing something that could matter for years.",
+    "source": {
+      "label": "Duden",
+      "href": "https://www.duden.de/rechtschreibung/Torschlusspanik"
+    }
+  },
+  "2026-12-31": {
+    "name": "年の瀬",
+    "lang": "ja",
+    "label": "Japanese",
+    "meaning": "A half-written card sits by the door, the last errands are penciled in, and only a few squares remain on the calendar. 年の瀬 names the closing stretch of the year, the days when unfinished business and preparations for January share the same kitchen table.",
+    "reading": "としのせ",
+    "source": {
+      "label": "Shogakukan Digital Daijisen",
+      "href": "https://kotobank.jp/word/%E5%B9%B4%E3%81%AE%E7%80%AC-583479"
+    }
   }
 }
