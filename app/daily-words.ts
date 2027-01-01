@@ -29,7 +29,10 @@ function wordKey(name: string) {
     .normalize('NFC').replace(/[\p{P}\p{Z}\s]+/gu, '');
 }
 
-const seen = new Set(formerShuffleWords.map(word => wordKey(word.name)));
+const formerShuffleKeys = new Set(formerShuffleWords.map(word => wordKey(word.name)));
+// A reader-selected edition may revisit an undated shuffle word. Dated repeats are still invalid.
+const requestedFormerWords = new Map([['2027-01-02', wordKey('平和')]]);
+const seen = new Set<string>();
 const dailyWords: Record<string, Word> = editions;
 for (const [date, word] of Object.entries(dailyWords)) {
   const parsed = new Date(date + 'T00:00:00Z');
@@ -37,7 +40,9 @@ for (const [date, word] of Object.entries(dailyWords)) {
     throw new Error(`Invalid word edition date: ${date}`);
   }
   const key = wordKey(word.name);
-  if (!key || seen.has(key)) throw new Error(`Repeated daily word: ${word.name}`);
+  if (!key || seen.has(key) || (formerShuffleKeys.has(key) && requestedFormerWords.get(date) !== key)) {
+    throw new Error(`Repeated daily word: ${word.name}`);
+  }
   if (!word.label.trim() || !word.meaning.trim() || !/^[a-z]{2,8}(?:-[a-z0-9]{2,8})*$/i.test(word.lang) ||
       !word.source?.label.trim() || new URL(word.source.href).protocol !== 'https:') {
     throw new Error(`Invalid word edition: ${date}`);
