@@ -150,5 +150,76 @@
       "label": "Shogakukan Digital Daijisen",
       "href": "https://kotobank.jp/word/%E5%B9%B4%E3%81%AE%E7%80%AC-583479"
     }
+  },
+  "2027-01-01": {
+    "name": "feliz ano novo",
+    "lang": "pt-BR",
+    "label": "Portuguese",
+    "meaning": "The last fireworks fade above the roofs. Someone you haven’t heard from in months sends a message, and the first words of the year are feliz ano novo. The greeting carries a simple wish that the year ahead will treat the other person kindly.",
+    "source": {
+      "label": "Collins English–Portuguese Dictionary",
+      "href": "https://www.collinsdictionary.com/pt/dictionary/english-portuguese/new-year"
+    }
+  },
+  "2027-01-02": {
+    "name": "平和",
+    "lang": "ja",
+    "label": "Japanese",
+    "meaning": "On a peaceful morning, children run to school and the sound of a door closing is only a door closing. 平和 names peace in the absence of war, but it can also describe the quiet harmony of everyday life.",
+    "reading": "へいわ",
+    "source": {
+      "label": "Shogakukan Digital Daijisen and Seisenban Nihon Kokugo Daijiten, via Kotobank",
+      "href": "https://kotobank.jp/word/%E5%B9%B3%E5%92%8C-129092"
+    }
+  },
+  "2027-01-03": {
+    "name": "tōnuitanga",
+    "lang": "mi",
+    "label": "Māori",
+    "meaning": "The garden has yielded more fruit than one household can eat. A neighbor arrives with an empty basket and leaves with one that is full. Tōnuitanga is prosperity or abundance; imagine having enough for the present and a little to spare.",
+    "source": {
+      "label": "Te Aka Māori Dictionary",
+      "href": "https://maoridictionary.co.nz/word/8432"
+    }
+  },
+  "2027-01-04": {
+    "name": "ádh",
+    "lang": "ga",
+    "label": "Irish",
+    "meaning": "You miss a train and meet an old friend while waiting for the next one. Ádh names luck or good fortune, the unpredictable turn in a day that opens a door you hadn’t known was there.",
+    "source": {
+      "label": "Foclóir Gaeilge–Béarla (Ó Dónaill)",
+      "href": "https://www.teanglann.ie/en/fgb/%C3%A1dh"
+    }
+  },
+  "2027-01-05": {
+    "name": "jákvæðni",
+    "lang": "is",
+    "label": "Icelandic",
+    "meaning": "A project goes wrong; the table is scattered with pieces and notes. Instead of pretending it worked, someone pulls up a chair and asks what can be done next. Jákvæðni is positivity, a disposition toward the hopeful or constructive side of things.",
+    "source": {
+      "label": "Yrða, Dictionary of Modern Icelandic",
+      "href": "https://yrda.is/j%C3%A1kv%C3%A6%C3%B0ni/no-kvk"
+    }
+  },
+  "2027-01-06": {
+    "name": "노력",
+    "lang": "ko",
+    "label": "Korean",
+    "meaning": "After the other climbers have left, you try the same move again, holding your breath for a second before letting go. 노력 (noryeok) is the effort devoted to achieving a goal, whether or not anyone sees the work that goes into it.",
+    "source": {
+      "label": "National Institute of Korean Language, Korean–English Learners’ Dictionary",
+      "href": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=62400"
+    }
+  },
+  "2027-01-07": {
+    "name": "itsekuri",
+    "lang": "fi",
+    "label": "Finnish",
+    "meaning": "The alarm rings before sunrise. Nobody would know if you turned it off, but you get up and keep the promise you made to yourself yesterday. Itsekuri is self-discipline, the ability to steer your own actions toward a goal.",
+    "source": {
+      "label": "Sanakirja.org Finnish–English Dictionary",
+      "href": "https://www.sanakirja.org/search.php?id=656966&l2=3"
+    }
   }
 }
